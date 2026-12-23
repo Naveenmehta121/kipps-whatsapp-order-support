@@ -65,8 +65,8 @@
 
   <rect x="800" y="560" width="200" height="110" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
   <text x="900" y="590" text-anchor="middle" font-size="15" font-weight="bold">Ticket logged</text>
-  <text x="900" y="614" text-anchor="middle" font-size="13">"Your ticket TKT-…</text>
-  <text x="900" y="634" text-anchor="middle" font-size="13">is logged"</text>
+  <text x="900" y="614" text-anchor="middle" font-size="13">"Your ticket is</text>
+  <text x="900" y="634" text-anchor="middle" font-size="13">logged"</text>
 
   <!-- Contacts CMS -->
   <rect x="270" y="720" width="730" height="90" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>

@@ -1,16 +1,20 @@
-# Demo video script (target 4:30, hard limit 5:00)
+# Demo video: scene list (2:36, 1080p)
 
-Screen: split view if possible, phone / Test WhatsApp Agent on the left, Kipps or n8n on the right.
+Video: [`demo-video.mp4`](demo-video.mp4). Narrated by Naveen Kumar. Screens are real captures of the Kipps Flow
+Builder, Kipps Inbox, WhatsApp, n8n and the Google Sheet; personal phone numbers and email are blurred.
 
-| Time | Show | Say |
+| # | Scene | What it shows |
 |---|---|---|
-| 0:00–0:25 | Title slide + architecture diagram | "Indian D2C sellers answer the same order questions on WhatsApp all day, in English, Hindi and Hinglish. Angry customers wait in the same queue as simple ones, and nobody checks back. We built an autonomous WhatsApp support workflow on Kipps.AI that saves, acts and follows up on its own." |
-| 0:25–1:00 | Architecture diagram | Walk the three steps: SAVE to Kipps Contacts, ACTION through an API/Webhook node to n8n and a Google Sheet, FOLLOW-UP after a delay. Point out grey = template, blue = built this week. |
-| 1:00–1:50 | Flow Builder | Open Kipps Flowers → Flow Builder. Show the contact-save step before Jump to AI, then the Report an Issue path: two Text Inputs, API/Webhook node (show URL and body params), keyword Conditions, Tag Contact "escalated" and the urgent message, then Delay + the "Was your issue resolved?" question. |
-| 1:50–2:30 | n8n + AI agent prompt | Show the n8n workflow: Webhook → keyword check (English, Hindi, Hinglish) → Google Sheets → response. Show one AI agent prompt with "Reply in the customer's language". |
-| 2:30–3:15 | **Case 1: normal** | Test WhatsApp Agent: "Hi" → Track my delivery → KF1001 → ask in Hinglish "mera order kab aayega?". Show the Hinglish reply, then the contact in Contacts with order ID + intent. |
-| 3:15–4:10 | **Case 2: escalated** | Report an Issue → KF1002 → "Bouquet toota hua aaya, mujhe refund chahiye". Show the hand-off message, the `escalated` tag on the contact, the chat in Inbox assigned to Naveen, and the new row in the Google Sheet with escalate = yes. |
-| 4:10–4:30 | Follow-up | Show the "Was your issue resolved?" message arriving after 2 minutes (pre-recorded clip is fine) and the sheet row updating to resolved. |
-| 4:30–4:45 | Close | "Kipps Flowers: save, act, follow up, in the customer's own language. Built on Kipps.AI for the Customer Support track. Thank you." |
-
-Tips: record at 1080p, zoom the browser to 125%, hide personal numbers, keep the 2-minute delay off-camera by cutting.
+| 1 | Title | Project name, SAVE → ACTION → FOLLOW-UP, English · Hindi · Hinglish |
+| 2 | The problem | Complaints in Hindi / Hinglish go unanswered and nobody follows up |
+| 3 | How it works | Architecture: WhatsApp → Kipps Flow Builder → Kipps Contacts → n8n → Google Sheets |
+| 4 | Built in the Kipps Flow Builder | The whole flow: template plus the three steps I added |
+| 5 | 1 · SAVE | *Update Contact* saves order number and intent before each hand-off to an AI agent |
+| 6 | 2 · ACTION | The "Report an issue" path: Text Inputs, API / Webhook to n8n, Conditions, Tag Contact |
+| 7 | Real customer chats | Two real WhatsApp chats with a Hinglish complaint |
+| 8 | 2 · ACTION | Kipps Inbox: the contact tagged `escalated` automatically |
+| 9 | 2 · ACTION | n8n: webhook → classify → respond to Kipps → Google Sheets |
+| 10 | Languages | Real n8n results: "tuta hua h", "tut gya", Hindi text, "murjha gaye" urgent; late delivery normal |
+| 11 | 2 · ACTION | Google Sheet: one row per ticket |
+| 12 | 3 · FOLLOW-UP | "Ticket logged" → wait → "Was your issue resolved?" → saved to contact and sheet |
+| 13 | What I built | Summary and next steps |
