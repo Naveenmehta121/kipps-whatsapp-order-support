@@ -1,7 +1,7 @@
 # Kipps Flowers: Autonomous WhatsApp Order Support for Indian D2C Sellers
 
 > Kipps.AI Developer Hackathon Season 2 · **Customer Support track**
-> Solo project by **Naveen Kumar** (B.Tech CSE, Sharda University)
+> Solo project by **Naveen Kumar** (B.Tech CSE, Galgotias University)
 
 A WhatsApp support agent for a small Indian D2C brand that **saves** every customer's details, **acts** on
 complaints by itself (logs a ticket, spots urgent ones in English, Hindi and Hinglish, escalates them) and
