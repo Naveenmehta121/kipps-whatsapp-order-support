@@ -8,7 +8,7 @@ complaints by itself (logs a ticket, spots urgent ones in English, Hindi and Hin
 **follows up** to check the problem was solved. Built on the Kipps.AI WhatsApp Flow Builder, Kipps Contacts,
 n8n and Google Sheets.
 
-**Demo video (2:36):** `<YouTube link>` · also in this repo: [`docs/demo-video.mp4`](docs/demo-video.mp4)
+**Demo video (2:36):** https://youtu.be/QsJyzKi08Js · also in this repo: [`docs/demo-video.mp4`](docs/demo-video.mp4)
 
 ![Architecture](docs/architecture.png)
 
@@ -291,7 +291,7 @@ Time needed: about 20 minutes.
 
 ## 16. Demo video
 
-- **YouTube (2:36):** `<YouTube link>`
+- **YouTube (2:36):** https://youtu.be/QsJyzKi08Js
 - **Same video in this repo:** [`docs/demo-video.mp4`](docs/demo-video.mp4)
 
 The video walks through the problem, the architecture, the Kipps Flow Builder (UI), Kipps Contacts and the Inbox,
