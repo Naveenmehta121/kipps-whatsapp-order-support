@@ -1,0 +1,477 @@
+{
+  "name": "Kipps Flowers - WhatsApp ticket logger",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kipps-ticket",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000001",
+      "name": "Webhook: new ticket",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "kipps-ticket"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalise the payload sent by the Kipps Flow Builder API / Webhook node\n// and decide whether the ticket must be escalated (damaged item, refund, wrong item, anger).\n// Late delivery and simple questions are NOT escalated: they get a ticket and the follow-up.\nconst b = $json.body || $json;\nconst raw = String(b.problem || '');\n\n// Normalise: lowercase, drop Devanagari nukta, strip punctuation/emoji,\n// collapse letters repeated 3+ times (\"tootttaaa\" -> \"toota\"), squeeze spaces.\nconst norm = raw.toLowerCase()\n  .replace(/\\u093c/g, '')\n  .replace(/[^a-z0-9\\u0900-\\u097f\\s]/g, ' ')\n  .replace(/([a-z])\\1{2,}/g, '$1$1')\n  .replace(/\\s+/g, ' ')\n  .trim();\n// A second, looser form for Hinglish: double letters collapsed too (\"toota\" -> \"tota\").\nconst loose = norm.replace(/([a-z])\\1+/g, '$1');\n\n// Each rule: a label for the sheet and the patterns that trigger it.\nconst RULES = [\n  ['damaged', [\n    /\\b(damaged?|broken|break|cracked?|crushed|smashed|torn|ripped|leak(ed|ing)?|spilled)\\b/,\n    /\\b(tut|tot|tuta|tota|tuti|toti|tute|tote)\\b/, /\\btut\\s*(g[ae]?y[ae]?|gai|gya|gyi)\\b/,\n    /\\b(fat|phat|fata|phata|fati|phati)\\b/, /\\b(kharab|khrab|kharb|bekar|bakwas|ganda|gandi|sada|sadd?\\s*g[ae]?y[ae]?|murj?ha|murjh?a\\s*g[ae]?y[ae]?|gila|gela|bheeg|bhig)\\b/,\n    /(टूट|टुट|टूटा|टूटी|फट|खराब|ख़राब|बेकार|गंदा|सड़|मुरझा|गीला|भीग)/\n  ]],\n  ['wrong item', [\n    /\\b(wrong|incorrect|different|missing)\\s+(item|product|order|flowers?|bouquet|colou?r|size)\\b/,\n    /\\b(galat|glt|dusra|dusri|alag)\\b/, /(गलत|ग़लत|दूसरा|दूसरी)/\n  ]],\n  ['refund', [\n    /\\b(refund|money back|return|replace(ment)?|chargeback)\\b/,\n    /\\b(pais[ae]?|paisa|paise|rupay[ae]?)\\s*(wapas|vapas|wapis|vapis|lautao)\\b/, /\\b(wapas|vapas)\\s*(chahiye|chaiye|karo|do)\\b/,\n    /(रिफंड|रिफ़ंड|पैसे?\\s*वापस|वापस\\s*कर|बदल\\s*दो)/\n  ]],\n  ['angry', [\n    /\\b(angry|furious|worst|terrible|pathetic|fraud|scam|cheat(ed|ing)?|complain(t)?|consumer court|disgusting)\\b/,\n    /\\b(gussa|gusa|bakwaas|dhokha|dhoka|chor|faltu|ghatiya|bura)\\b/,\n    /(गुस्सा|धोखा|बकवास|घटिया|शिकायत|चोर)/\n  ]]\n];\n\nconst matched = [];\nfor (const [label, pats] of RULES) {\n  if (pats.some(p => p.test(norm) || p.test(loose))) matched.push(label);\n}\nconst escalate = matched.length > 0;\n\nconst now = new Date();\nconst ticketId = 'TKT-' + now.toISOString().slice(2, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);\n\nreturn [{ json: {\n  ticket_id: ticketId,\n  created_at: now.toISOString(),\n  customer_name: b.name || '',\n  whatsapp: b.phone || '',\n  intent: b.intent || 'issue',\n  order_id: b.order_id || '',\n  problem: raw,\n  escalate: escalate ? 'yes' : 'no',\n  matched_keywords: matched.join(', '),\n  status: escalate ? 'escalated' : 'open',\n  resolved: ''\n}}];\n"
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000002",
+      "name": "Classify + ticket ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Untitled"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "whatsapp",
+              "displayName": "whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "order_id",
+              "displayName": "order_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "problem",
+              "displayName": "problem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalate",
+              "displayName": "escalate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "matched_keywords",
+              "displayName": "matched_keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolved",
+              "displayName": "resolved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolved_reply",
+              "displayName": "resolved_reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "followup_at",
+              "displayName": "followup_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000003",
+      "name": "Google Sheets: log ticket",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ticket_id\": $('Classify + ticket ID').item.json.ticket_id, \"escalate\": $('Classify + ticket ID').item.json.escalate, \"status\": $('Classify + ticket ID').item.json.status } }}",
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000004",
+      "name": "Respond to Kipps",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kipps-followup",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000005",
+      "name": "Webhook: follow-up answer",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        260
+      ],
+      "webhookId": "kipps-followup"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body || $json;\nconst ans = String(b.resolved || '').trim().toLowerCase();\nconst yes = /^(y|yes|haan|han|ha|ji|\\u0939\\u093e\\u0901|\\u0939\\u093e\\u0902|resolved|done)/.test(ans);\nreturn [{ json: {\n  ticket_id: b.ticket_id || '',\n  resolved: yes ? 'yes' : (ans ? 'no' : 'no reply'),\n  resolved_reply: b.resolved || '',\n  status: yes ? 'closed' : 'reopened',\n  followup_at: new Date().toISOString()\n}}];"
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000006",
+      "name": "Parse answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Untitled"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "ticket_id"
+          ],
+          "schema": [
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "whatsapp",
+              "displayName": "whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "order_id",
+              "displayName": "order_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "problem",
+              "displayName": "problem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "escalate",
+              "displayName": "escalate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "matched_keywords",
+              "displayName": "matched_keywords",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolved",
+              "displayName": "resolved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolved_reply",
+              "displayName": "resolved_reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "followup_at",
+              "displayName": "followup_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000007",
+      "name": "Google Sheets: update ticket",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        260
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"status\": $('Parse answer').item.json.status } }}",
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000008",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook: new ticket": {
+      "main": [
+        [
+          {
+            "node": "Classify + ticket ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify + ticket ID": {
+      "main": [
+        [
+          {
+            "node": "Respond to Kipps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: follow-up answer": {
+      "main": [
+        [
+          {
+            "node": "Parse answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse answer": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Kipps": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: log ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond OK": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: update ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

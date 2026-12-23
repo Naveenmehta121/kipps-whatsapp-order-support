@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+  </defs>
+  <rect width="1400" height="860" fill="#ffffff"/>
+  <text x="700" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#111">Autonomous WhatsApp Order-Support Workflow (Kipps.AI + n8n)</text>
+  <text x="700" y="68" text-anchor="middle" font-size="15" fill="#555">Blue = built this week · Grey = from the "Customer Support for Ecommerce" template</text>
+
+  <!-- Customer -->
+  <rect x="30" y="330" width="170" height="90" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="115" y="368" text-anchor="middle" font-size="17" font-weight="bold">Customer</text>
+  <text x="115" y="392" text-anchor="middle" font-size="14">WhatsApp</text>
+  <text x="115" y="410" text-anchor="middle" font-size="12" fill="#555">English / Hindi / Hinglish</text>
+
+  <!-- Kipps container -->
+  <rect x="240" y="95" width="780" height="740" rx="16" fill="#f7f9fc" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="630" y="122" text-anchor="middle" font-size="18" font-weight="bold" fill="#37474f">Kipps.AI · Flow agent "Kipps Flowers" (Flow Builder)</text>
+
+  <!-- Menu -->
+  <rect x="270" y="150" width="200" height="70" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="2"/>
+  <text x="370" y="180" text-anchor="middle" font-size="15" font-weight="bold">Conversation Start</text>
+  <text x="370" y="200" text-anchor="middle" font-size="13">Menu (template)</text>
+
+  <!-- SAVE -->
+  <rect x="520" y="150" width="230" height="70" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="635" y="178" text-anchor="middle" font-size="15" font-weight="bold">1. SAVE</text>
+  <text x="635" y="200" text-anchor="middle" font-size="13">order ID + intent → Contact</text>
+
+  <!-- AI agents -->
+  <rect x="800" y="150" width="200" height="140" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="2"/>
+  <text x="900" y="176" text-anchor="middle" font-size="15" font-weight="bold">Jump to AI</text>
+  <text x="900" y="198" text-anchor="middle" font-size="12">Track my delivery</text>
+  <text x="900" y="216" text-anchor="middle" font-size="12">Change order · Delivery FAQs</text>
+  <text x="900" y="234" text-anchor="middle" font-size="12">Plant care · Visit store</text>
+  <text x="900" y="256" text-anchor="middle" font-size="12" fill="#1565c0" font-weight="bold">+ reply in customer's</text>
+  <text x="900" y="274" text-anchor="middle" font-size="12" fill="#1565c0" font-weight="bold">language (EN/HI/Hinglish)</text>
+
+  <!-- Issue path -->
+  <rect x="270" y="300" width="200" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="370" y="330" text-anchor="middle" font-size="15" font-weight="bold">Report an Issue</text>
+  <text x="370" y="352" text-anchor="middle" font-size="13">Text Input: order ID</text>
+  <text x="370" y="370" text-anchor="middle" font-size="13">Text Input: problem</text>
+
+  <rect x="520" y="300" width="230" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="635" y="330" text-anchor="middle" font-size="15" font-weight="bold">2. ACTION · API / Webhook</text>
+  <text x="635" y="352" text-anchor="middle" font-size="13">POST ticket → n8n</text>
+  <text x="635" y="370" text-anchor="middle" font-size="13">saves ticket_id, escalate</text>
+
+  <rect x="520" y="420" width="230" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="635" y="450" text-anchor="middle" font-size="15" font-weight="bold">Condition</text>
+  <text x="635" y="472" text-anchor="middle" font-size="13">damaged · broken · refund ·</text>
+  <text x="635" y="490" text-anchor="middle" font-size="13">angry (+ Hindi/Hinglish)</text>
+
+  <rect x="270" y="560" width="210" height="110" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="375" y="590" text-anchor="middle" font-size="15" font-weight="bold">ESCALATE</text>
+  <text x="375" y="614" text-anchor="middle" font-size="13">Tag Contact "escalated"</text>
+  <text x="375" y="634" text-anchor="middle" font-size="13">Urgent message +</text>
+  <text x="375" y="652" text-anchor="middle" font-size="13">AI keeps helping</text>
+
+  <rect x="540" y="560" width="210" height="110" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="645" y="590" text-anchor="middle" font-size="15" font-weight="bold">3. FOLLOW-UP</text>
+  <text x="645" y="612" text-anchor="middle" font-size="13">Delay 2 min → ask "Was</text>
+  <text x="645" y="630" text-anchor="middle" font-size="13">your issue resolved?"</text>
+  <text x="645" y="648" text-anchor="middle" font-size="13">save reply → Jump to AI</text>
+
+  <rect x="800" y="560" width="200" height="110" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="900" y="590" text-anchor="middle" font-size="15" font-weight="bold">Ticket logged</text>
+  <text x="900" y="614" text-anchor="middle" font-size="13">"Your ticket TKT-…</text>
+  <text x="900" y="634" text-anchor="middle" font-size="13">is logged"</text>
+
+  <!-- Contacts CMS -->
+  <rect x="270" y="720" width="730" height="90" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="635" y="752" text-anchor="middle" font-size="16" font-weight="bold">Kipps Contacts (CMS)</text>
+  <text x="635" y="776" text-anchor="middle" font-size="13">per WhatsApp number: order ID · intent · tags (escalated) · follow-up answer</text>
+  <text x="635" y="796" text-anchor="middle" font-size="13">Inbox: the owner can read any chat and reply by hand</text>
+
+  <!-- n8n -->
+  <rect x="1070" y="280" width="300" height="200" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="2"/>
+  <text x="1220" y="310" text-anchor="middle" font-size="17" font-weight="bold">n8n workflow</text>
+  <text x="1220" y="338" text-anchor="middle" font-size="13">Webhook POST /kipps-ticket</text>
+  <text x="1220" y="360" text-anchor="middle" font-size="13">Code: ticket ID + keyword check</text>
+  <text x="1220" y="382" text-anchor="middle" font-size="13">Google Sheets: append row</text>
+  <text x="1220" y="404" text-anchor="middle" font-size="13">Respond: {ticket_id, escalate}</text>
+  <text x="1220" y="434" text-anchor="middle" font-size="13">Webhook POST /kipps-followup</text>
+  <text x="1220" y="456" text-anchor="middle" font-size="13">Sheets: update row (resolved?)</text>
+
+  <rect x="1100" y="560" width="240" height="90" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="1220" y="595" text-anchor="middle" font-size="16" font-weight="bold">Google Sheet</text>
+  <text x="1220" y="620" text-anchor="middle" font-size="13">"WhatsApp Tickets" log</text>
+  <text x="1220" y="638" text-anchor="middle" font-size="12" fill="#555">seller's support dashboard</text>
+
+  <!-- arrows -->
+  <g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M200,375 C230,375 240,185 268,185"/>
+    <path d="M470,185 L518,185"/>
+    <path d="M750,185 L798,185"/>
+    <path d="M370,220 L370,298"/>
+    <path d="M470,340 L518,340"/>
+    <path d="M635,380 L635,418"/>
+    <path d="M560,500 L420,558"/>
+    <path d="M710,500 L840,558"/>
+    <path d="M800,615 L752,615"/>
+    <path d="M750,340 L1068,340"/>
+    <path d="M1068,400 L752,360" stroke-dasharray="6 4"/>
+    <path d="M1220,480 L1220,558"/>
+    <path d="M700,670 L700,700 L1050,700 L1050,460 L1068,460"/>
+    <path d="M375,670 L375,718"/>
+    <path d="M635,150 L635,135 L1040,135 L1040,765 L1003,765" stroke="#f9a825" stroke-dasharray="6 4"/>
+  </g>
+  <text x="470" y="535" font-size="13" fill="#c62828" font-weight="bold">match</text>
+  <text x="770" y="535" font-size="13" fill="#555" font-weight="bold">no match</text>
+  <text x="900" y="330" font-size="12" fill="#ad1457">HTTPS POST (JSON)</text>
+  <text x="880" y="395" font-size="12" fill="#ad1457">response saved to variables</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4MWFiYTBmZi1mMjMxLTQxOTMtYjkzNS04ZmIxZjMyMjU2YmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMOvE015XAtlxml8YnrHXDMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiN2Q2YmNhOS1iN2FmLTQ2NDQtYWM3Mi05OGE0NzU3MDc2YWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoPURVopwOii+8/gW/OftIsQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8K4wF13XLqGWFfafY0MbmKQTLJF4DPNzMrZ5GJEJiE+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPYA/hXYRUB94vp7F6igH9IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMkeAYNtPg29Xm+Yr1Y02nEmjkRfb1GGkOCO6W2+GfpeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR/YZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjgxYWJhMGZmLWYyMzEtNDE5My1iOTM1LThmYjFmMzIyNTZiYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFiMmIzNWRiLWVkYWYtNDI0NS04ZTI3LTRhODcxZDE5ZWJhOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDwrjAXXdcuoZYV9p9jQxuYpBMskXgM83MytnkYkQmIT6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmO0aTdZRBv9c1sjiRxXh/GV3NE3Ghq//ZD+91ZFzSCSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggqheABPAh7IbZEgsAbcn6m0t8mFLYEben8rgn1dHJlMx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPKtLZPsQXF31zVFyE3uDEhiS6vsLCO3xR3F6lp+2hhPq1bIZ9k7przNY2+PgGTVRgPIMsqqYdhntovfO0Dih5g=</c2pa:manifest></metadata></svg>
